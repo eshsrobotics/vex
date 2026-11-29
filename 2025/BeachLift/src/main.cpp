@@ -1,7 +1,7 @@
-
+#include "vex.h"
 #include "hardware.h"
 
-#include "vex.h"
+
 
 using namespace vex;
 
@@ -35,6 +35,16 @@ void pre_auton(void) {
 
   // All activities that occur before the competition starts
   // Example: clearing encoders, setting servo positions, ...
+
+ 
+
+  //createDriveMotors({vex::PORT0, vex::PORT1, vex::PORT2, -vex::PORT3, -vex::PORT4, -vex::PORT5}); // Replace with your actual motor ports
+
+  createDriveMotors({1, 2, 3, -4, -5, -6});   // left side, then right side
+  
+  
+  //other side
+  
 }
 
 /*---------------------------------------------------------------------------*/
@@ -65,6 +75,10 @@ void autonomous(void) {
 
 void usercontrol(void) {
   // User control code here, inside the loop
+  //const double intakeSpeed = 50.0;   // percent, up to 100
+
+  controller userController;
+
   while (1) {
     // This is the main execution loop for the user control program.
     // Each time through the loop your program should update motor + servo
@@ -74,6 +88,28 @@ void usercontrol(void) {
     // Insert user code here. This is where you use the joystick values to
     // update your motors, etc.
     // ........................................................................
+      
+      double controllerAxis3 = userController.Axis3.position();
+      double controllerAxis4 = userController.Axis4.position();
+
+      arcadeDrive(controllerAxis3, controllerAxis4);   // forward, then turn
+
+      if (userController.ButtonX.pressing()) {
+          intake(intakeSpeed);  // X = intake (in)
+      } else if (userController.ButtonY.pressing()) {
+          intake(-intakeSpeed); // Y = outtake (out)
+      } else {
+          intake(0);            // Stop intake
+      }
+
+      if (userController.ButtonL1.pressing()) {
+          lift(liftSpeed);  // L1 = lift up
+      } else if (userController.ButtonL2.pressing()) {
+          lift(-liftSpeed); // L2 = lift down
+      } else {
+          lift(0);          // Stop lift
+      }
+
 
     wait(20, msec); // Sleep the task for a short amount of time to
                     // prevent wasted resources.
@@ -84,12 +120,15 @@ void usercontrol(void) {
 // Main will set up the competition functions and callbacks.
 //
 int main() {
+
+  pre_auton();
   // Set up callbacks for autonomous and driver control periods.
   Competition.autonomous(autonomous);
+  
   Competition.drivercontrol(usercontrol);
 
   // Run the pre-autonomous function.
-  pre_auton();
+  //pre_auton();
 
   // Prevent main from exiting with an infinite loop.
   while (true) {
