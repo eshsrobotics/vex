@@ -27,3 +27,20 @@
 - L2 -> lift down
 - Button X -> intake
 - Button Y -> outtake
+- Axis 2 (up) -> handbrake
+## Extra Notes
+- Front is the side with intake.
+- Screen has if claw is open or closed
+## AUTON
+- Expirmental auton that uses splines 
+- Uses motor encoding for basic odom for splines
+  - Parameters for spline method followSpline(start, control1, control2, end, maxSpeed, timeoutMs);
+  - x and y is in inches, x is postive right, y is postive forward. Is not effected by rotation
+  - Start is where the robot is at the start, written as point like {x,y}
+  - Control 1 is the direction the robot leaves in, also written like {x,y}
+  - Control 2 is the direction the robot ends in, also written like {x,y}
+  - End is the point where the robot ends, also written like {x,y} 
+  - maxSpeed the fastest motor speed as a percentage
+  - timeout is the longest the motor can run for in ms
+  - for turning, first param is the the direction it faces, time is same as timeoutMs
+- Including normal straight direction auton as well

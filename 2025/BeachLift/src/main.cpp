@@ -1,6 +1,6 @@
 #include "vex.h"
 #include "hardware.h"
-
+#include "auton.h"
 
 
 using namespace vex;
@@ -42,6 +42,8 @@ void pre_auton(void) {
 
   createDriveMotors({1, 2, 3, -4, -5, -6});   // left side, then right side
   
+  //sensors for auton
+  calibrateSensors();
   
   //other side
   
@@ -58,6 +60,8 @@ void pre_auton(void) {
 /*---------------------------------------------------------------------------*/
 
 void autonomous(void) {
+
+  runAuton();
   // ..........................................................................
   // Insert autonomous user code here.
   // ..........................................................................
@@ -91,6 +95,7 @@ void usercontrol(void) {
       
       double controllerAxis3 = userController.Axis3.position();
       double controllerAxis4 = userController.Axis4.position();
+      double controllerAxis2 = userController.Axis2.position();
 
       arcadeDrive(controllerAxis3, controllerAxis4);   // forward, then turn
 
@@ -102,13 +107,28 @@ void usercontrol(void) {
           intake(0);            // Stop intake
       }
 
-      if (userController.ButtonL1.pressing()) {
-          lift(liftSpeed);  // L1 = lift up
-      } else if (userController.ButtonL2.pressing()) {
-          lift(-liftSpeed); // L2 = lift down
+      if (userController.ButtonDown.pressing()) {
+          lift(liftSpeed);  // Down = lift up
+      } else if (userController.ButtonRight.pressing()) {
+          lift(-liftSpeed); // Right = lift down
       } else {
           lift(0);          // Stop lift
       }
+      
+      if (controllerAxis2 > 75) {
+          hardStop();  // R2 = hard stop
+      }
+
+      if (userController.ButtonB.pressing()) {
+          claw(clawSpeed);  // B = claw close
+          
+      } else if (userController.ButtonY.pressing()) {
+          claw(-clawSpeed); // Y = claw open
+
+      } else {
+          claw(0);          // Stop claw
+      }
+
 
 
     wait(20, msec); // Sleep the task for a short amount of time to

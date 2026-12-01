@@ -26,6 +26,7 @@ void createDriveMotors(std::vector<int> driveMotorPorts) {
 // Index 6 = Brain port 7. Change false to true to reverse the motor.
 vex::motor intakeMotor(6, false);
 vex::motor liftMotor(7, false);
+vex::motor clawMotor(8, false);
 
 void intake(double intakeSpeed) {
     if (intakeSpeed == 0) {
@@ -72,5 +73,28 @@ void arcadeDrive(double frontBackSpeed, double turnSpeed) {
         } else {
             driveMotors[i].stop(vex::brakeType::brake);
         }
+    }
+}
+
+void hardStop() {
+    size_t numberOfMotors = driveMotors.size();
+
+    // Stop the motors on the left side.
+    for (size_t i = 0; i < numberOfMotors/2; i++) {
+        driveMotors[i].stop(vex::brakeType::hold);
+    }
+
+    // Stop the motors on the right side.
+    for (size_t i = numberOfMotors/2; i < numberOfMotors; i++) {
+        driveMotors[i].stop(vex::brakeType::hold);
+    }
+}
+
+void claw(double clawSpeed) {
+    if (clawSpeed == 0) {
+        clawMotor.stop(vex::brakeType::hold);
+    } else {
+        // a negative speed spins the motor the other way
+        clawMotor.spin(vex::directionType::fwd, clawSpeed, vex::velocityUnits::pct);
     }
 }
