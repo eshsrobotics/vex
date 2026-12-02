@@ -1,6 +1,8 @@
 #include "vex.h"
 #include "hardware.h"
 #include "auton.h"
+#include "splineAuton.h"
+#include "straightAuton.h"
 
 
 using namespace vex;
@@ -40,8 +42,10 @@ void pre_auton(void) {
 
   //createDriveMotors({vex::PORT0, vex::PORT1, vex::PORT2, -vex::PORT3, -vex::PORT4, -vex::PORT5}); // Replace with your actual motor ports
 
-  createDriveMotors({1, 2, 3, -4, -5, -6});   // left side, then right side
+  //createDriveMotors({1, 2, 3, -4, -5, -6});   // left side, then right side
   
+  createDriveMotors({-1, -2, -3, 4, 5, 6}); 
+
   //sensors for auton
   calibrateSensors();
   
@@ -61,10 +65,15 @@ void pre_auton(void) {
 
 void autonomous(void) {
 
-  runAuton();
+  //runAuton();
   // ..........................................................................
   // Insert autonomous user code here.
   // ..........................................................................
+
+  SplineAuton auton;
+  auton.run();
+
+
 }
 
 /*---------------------------------------------------------------------------*/
@@ -97,7 +106,9 @@ void usercontrol(void) {
       double controllerAxis4 = userController.Axis4.position();
       double controllerAxis2 = userController.Axis2.position();
 
-      arcadeDrive(controllerAxis3, controllerAxis4);   // forward, then turn
+      //arcadeDrive(-controllerAxis3, -controllerAxis4);   // forward, then turn
+
+      arcadeDrive(controllerAxis3, controllerAxis4);
 
       if (userController.ButtonX.pressing()) {
           intake(intakeSpeed);  // X = intake (in)
@@ -107,9 +118,9 @@ void usercontrol(void) {
           intake(0);            // Stop intake
       }
 
-      if (userController.ButtonDown.pressing()) {
+      if (userController.ButtonR2.pressing()) {
           lift(liftSpeed);  // Down = lift up
-      } else if (userController.ButtonRight.pressing()) {
+      } else if (userController.ButtonL2.pressing()) {
           lift(-liftSpeed); // Right = lift down
       } else {
           lift(0);          // Stop lift

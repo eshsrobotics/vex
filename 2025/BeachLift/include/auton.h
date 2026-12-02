@@ -12,6 +12,6 @@ enum class AutonOperationType {
     lift,
     claw,
     intake
-}
+};
 
 #endif

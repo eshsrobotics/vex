@@ -45,7 +45,8 @@ void StraightAuton::drive(double rotations, double speed, double timeoutMs) {
 }
 
 void StraightAuton::turn(double rotations, double speed, double timeoutMs) {
-    spinSides(rotations, -rotations, speed, timeoutMs);  
+    spinSides(rotations, -rotations, speed, timeoutMs);
+}
 
 void StraightAuton::intakeFor(double speed, double timeMs) {
     intake(speed);
